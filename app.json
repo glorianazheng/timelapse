@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "StudyReal",
+    "slug": "studyreal",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "studyreal",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.studyreal.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "StudyReal uses your camera to record study timelapses and reaction selfies.",
+        "NSMicrophoneUsageDescription": "StudyReal records audio along with your study timelapse video.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.studyreal.app",
+      "permissions": ["CAMERA", "RECORD_AUDIO", "SCHEDULE_EXACT_ALARM"]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "StudyReal uses your camera to record study timelapses and reaction selfies.",
+          "microphonePermission": "StudyReal records audio along with your study timelapse video.",
+          "recordAudioAndroid": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#5B5BF6"
+        }
+      ],
+      "expo-video"
+    ],
+    "extra": {
+      "router": {}
+    }
+  }
+}
