@@ -11,16 +11,27 @@ type Props = {
 };
 
 export function Button({ label, onPress, variant = 'primary', loading, disabled, style }: Props) {
+  const isFilled = variant === 'primary' || variant === 'danger';
   const backgroundColor =
-    variant === 'primary' ? colors.primary : variant === 'danger' ? colors.danger : colors.surfaceAlt;
+    variant === 'primary' ? colors.primary : variant === 'danger' ? colors.danger : 'transparent';
+  const labelColor = isFilled ? colors.onPrimary : colors.text;
 
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled || loading}
-      style={[styles.button, { backgroundColor, opacity: disabled ? 0.5 : 1 }, style]}
+      style={[
+        styles.button,
+        { backgroundColor, opacity: disabled ? 0.5 : 1 },
+        !isFilled && styles.outlined,
+        style,
+      ]}
     >
-      {loading ? <ActivityIndicator color={colors.text} /> : <Text style={styles.label}>{label}</Text>}
+      {loading ? (
+        <ActivityIndicator color={labelColor} />
+      ) : (
+        <Text style={[styles.label, { color: labelColor }]}>{label}</Text>
+      )}
     </Pressable>
   );
 }
@@ -32,8 +43,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  outlined: {
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
   label: {
-    color: colors.text,
     fontSize: 16,
     fontWeight: '600',
   },

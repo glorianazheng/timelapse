@@ -5,6 +5,7 @@ import { Image } from 'expo-image';
 import { useAuth } from '../../lib/auth-context';
 import { fetchProfilePosts } from '../../lib/api';
 import { PostWithAuthor } from '../../lib/database.types';
+import { CalendarView } from '../../components/CalendarView';
 import { colors, radii, spacing } from '../../lib/theme';
 
 const COLUMN_COUNT = 3;
@@ -50,6 +51,10 @@ export default function ProfileScreen() {
             <Text style={styles.streakText}>{profile.streak_count} day streak</Text>
           </View>
 
+          <View style={{ alignSelf: 'stretch', paddingHorizontal: spacing.sm, marginTop: spacing.sm }}>
+            <CalendarView posts={posts} />
+          </View>
+
           <Text style={styles.sectionTitle}>Your timelapses ({posts.length})</Text>
         </View>
       }
@@ -73,20 +78,26 @@ const styles = StyleSheet.create({
   settingsButton: { position: 'absolute', right: spacing.md, top: spacing.md },
   settingsText: { fontSize: 22 },
   avatar: { width: 84, height: 84, borderRadius: radii.pill },
-  avatarFallback: { backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
-  avatarInitial: { color: colors.text, fontSize: 28, fontWeight: '700' },
+  avatarFallback: {
+    backgroundColor: colors.primarySoft,
+    borderWidth: 1,
+    borderColor: colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  avatarInitial: { color: colors.primary, fontSize: 28, fontWeight: '700' },
   username: { color: colors.text, fontSize: 20, fontWeight: '700' },
   streakPill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: colors.amberSoft,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
     borderRadius: radii.pill,
   },
   streakEmoji: { fontSize: 14 },
-  streakText: { color: colors.text, fontSize: 13, fontWeight: '600' },
+  streakText: { color: colors.amber, fontSize: 13, fontWeight: '700' },
   sectionTitle: { color: colors.textMuted, fontSize: 13, fontWeight: '600', marginTop: spacing.md },
   gridItem: { width: THUMB_SIZE, height: THUMB_SIZE, margin: spacing.xs / 2 },
   gridThumb: {

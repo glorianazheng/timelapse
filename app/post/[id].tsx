@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, router } from 'expo-router';
 import { CameraView, useCameraPermissions } from 'expo-camera';
+import { StatusBar } from 'expo-status-bar';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { Image } from 'expo-image';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '../../lib/auth-context';
-import { fetchPost, fetchReactions, addReaction, uploadReactionImage } from '../../lib/api';
+import { blockUser, fetchPost, fetchReactions, addReaction, reportPost, uploadReactionImage } from '../../lib/api';
 import { PostWithAuthor, ReactionWithReactor } from '../../lib/database.types';
 import { Button } from '../../components/Button';
 import { colors, radii, spacing } from '../../lib/theme';
@@ -74,9 +75,33 @@ export default function PostDetailScreen() {
     }
   };
 
+  const showModerationMenu = () => {
+    if (!post || !session || post.user_id === session.user.id) return;
+    Alert.alert(post.author.username, undefined, [
+      {
+        text: 'Report post',
+        style: 'destructive',
+        onPress: async () => {
+          await reportPost(post.id, session.user.id);
+          Alert.alert('Reported', "Thanks — we'll take a look.");
+        },
+      },
+      {
+        text: `Block ${post.author.username}`,
+        style: 'destructive',
+        onPress: async () => {
+          await blockUser(session.user.id, post.user_id);
+          router.back();
+        },
+      },
+      { text: 'Cancel', style: 'cancel' },
+    ]);
+  };
+
   if (isReacting) {
     return (
-      <View style={styles.container}>
+      <View style={[styles.container, styles.reactingContainer]}>
+        <StatusBar style="light" />
         {selfieUri ? (
           <Image source={{ uri: selfieUri }} style={StyleSheet.absoluteFill} />
         ) : (
@@ -118,9 +143,16 @@ export default function PostDetailScreen() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={{ paddingTop: insets.top + spacing.md }}>
-      <Pressable style={styles.backButton} onPress={() => router.back()}>
-        <Text style={styles.closeText}>← Back</Text>
-      </Pressable>
+      <View style={styles.topRow}>
+        <Pressable style={styles.backButton} onPress={() => router.back()}>
+          <Text style={styles.backText}>← Back</Text>
+        </Pressable>
+        {session && post.user_id !== session.user.id ? (
+          <Pressable style={styles.backButton} onPress={showModerationMenu}>
+            <Text style={styles.backText}>⋯</Text>
+          </Pressable>
+        ) : null}
+      </View>
 
       <View style={styles.header}>
         <Text style={styles.username}>{post.author.username}</Text>
@@ -156,7 +188,10 @@ export default function PostDetailScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
+  reactingContainer: { backgroundColor: colors.cameraBackground },
+  topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   backButton: { paddingHorizontal: spacing.md, marginBottom: spacing.sm },
+  backText: { color: colors.text, fontSize: 16 },
   header: { paddingHorizontal: spacing.md, marginBottom: spacing.sm },
   username: { color: colors.text, fontSize: 18, fontWeight: '700' },
   meta: { color: colors.textMuted, fontSize: 13 },
@@ -189,5 +224,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  closeText: { color: colors.text, fontSize: 16 },
+  closeText: { color: colors.cameraText, fontSize: 16 },
 });

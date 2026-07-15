@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { CameraView, CameraType, useCameraPermissions, useMicrophonePermissions } from 'expo-camera';
+import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../components/Button';
@@ -45,8 +46,9 @@ export default function RecordScreen() {
   if (!cameraPermission.granted || !micPermission.granted) {
     return (
       <View style={[styles.container, styles.permissionContainer]}>
+        <StatusBar style="light" />
         <Text style={styles.permissionText}>
-          StudyReal needs camera and microphone access to record your study timelapse.
+          Lockedcam needs camera and microphone access to record your study timelapse.
         </Text>
         <Button
           label="Grant permissions"
@@ -83,6 +85,7 @@ export default function RecordScreen() {
 
   return (
     <View style={styles.container}>
+      <StatusBar style="light" />
       <CameraView ref={cameraRef} style={StyleSheet.absoluteFill} facing={facing} mode="video" mute={false} />
 
       <View style={[styles.topBar, { top: insets.top + spacing.sm }]}>
@@ -120,9 +123,9 @@ export default function RecordScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#000' },
+  container: { flex: 1, backgroundColor: colors.cameraBackground },
   permissionContainer: { alignItems: 'center', justifyContent: 'center', padding: spacing.xl, gap: spacing.md },
-  permissionText: { color: colors.text, textAlign: 'center', fontSize: 15 },
+  permissionText: { color: colors.cameraText, textAlign: 'center', fontSize: 15 },
   topBar: {
     position: 'absolute',
     left: spacing.md,
@@ -149,8 +152,8 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xs,
     borderRadius: radii.pill,
   },
-  recDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.danger },
-  timerText: { color: colors.text, fontVariant: ['tabular-nums'], fontWeight: '600' },
+  recDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#E06D50' },
+  timerText: { color: colors.cameraText, fontVariant: ['tabular-nums'], fontWeight: '600' },
   bottomBar: { position: 'absolute', left: 0, right: 0, alignItems: 'center', gap: spacing.sm },
   shutter: {
     width: 76,
@@ -161,8 +164,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  shutterRecording: { borderColor: colors.danger },
-  shutterRecordIcon: { width: 60, height: 60, borderRadius: 30, backgroundColor: colors.danger },
-  shutterStopIcon: { width: 28, height: 28, borderRadius: 6, backgroundColor: colors.danger },
-  hint: { color: colors.text, fontSize: 13 },
+  shutterRecording: { borderColor: '#E06D50' },
+  shutterRecordIcon: { width: 60, height: 60, borderRadius: 30, backgroundColor: '#E06D50' },
+  shutterStopIcon: { width: 28, height: 28, borderRadius: 6, backgroundColor: '#E06D50' },
+  hint: { color: colors.cameraTextMuted, fontSize: 13 },
 });

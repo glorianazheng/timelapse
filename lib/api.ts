@@ -162,6 +162,19 @@ export async function addReaction(params: {
   if (error) throw error;
 }
 
+export async function reportPost(postId: string, reporterId: string, reason?: string) {
+  const { error } = await supabase.from('reports').upsert(
+    { post_id: postId, reporter_id: reporterId, reason: reason || null },
+    { onConflict: 'post_id,reporter_id' }
+  );
+  if (error) throw error;
+}
+
+export async function blockUser(blockerId: string, blockedId: string) {
+  const { error } = await supabase.from('blocks').insert({ blocker_id: blockerId, blocked_id: blockedId });
+  if (error && !error.message.includes('duplicate')) throw error;
+}
+
 export function tempFilePath(extension: string): string {
   return new File(Paths.cache, `${Date.now()}.${extension}`).uri;
 }
