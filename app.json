@@ -1,31 +1,31 @@
 {
   "expo": {
-    "name": "StudyReal",
-    "slug": "studyreal",
+    "name": "Lockedcam",
+    "slug": "lockedcam",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "scheme": "studyreal",
+    "scheme": "lockedcam",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.studyreal.app",
+      "bundleIdentifier": "com.lockedcam.app",
       "infoPlist": {
-        "NSCameraUsageDescription": "StudyReal uses your camera to record study timelapses and reaction selfies.",
-        "NSMicrophoneUsageDescription": "StudyReal records audio along with your study timelapse video.",
+        "NSCameraUsageDescription": "Lockedcam uses your camera to record study timelapses and reaction selfies.",
+        "NSMicrophoneUsageDescription": "Lockedcam records audio along with your study timelapse video.",
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#E7F0E9",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.studyreal.app",
+      "package": "com.lockedcam.app",
       "permissions": ["CAMERA", "RECORD_AUDIO", "SCHEDULE_EXACT_ALARM"]
     },
     "web": {
@@ -38,8 +38,8 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "StudyReal uses your camera to record study timelapses and reaction selfies.",
-          "microphonePermission": "StudyReal records audio along with your study timelapse video.",
+          "cameraPermission": "Lockedcam uses your camera to record study timelapses and reaction selfies.",
+          "microphonePermission": "Lockedcam records audio along with your study timelapse video.",
           "recordAudioAndroid": true
         }
       ],
@@ -47,7 +47,7 @@
         "expo-notifications",
         {
           "icon": "./assets/icon.png",
-          "color": "#5B5BF6"
+          "color": "#3F6B54"
         }
       ],
       "expo-video"

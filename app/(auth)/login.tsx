@@ -30,7 +30,7 @@ export default function LoginScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <View style={styles.content}>
-        <Text style={styles.title}>StudyReal</Text>
+        <Text style={styles.title}>Lockedcam</Text>
         <Text style={styles.subtitle}>Log in to see today's study timelapses.</Text>
 
         <View style={styles.form}>

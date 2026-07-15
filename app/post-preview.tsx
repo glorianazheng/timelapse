@@ -66,15 +66,18 @@ export default function PostPreviewScreen() {
         <View>
           <Text style={styles.tagLabel}>Subject (optional)</Text>
           <View style={styles.tagRow}>
-            {SUBJECT_TAGS.map((tag) => (
-              <Text
-                key={tag}
-                onPress={() => setSubjectTag(subjectTag === tag ? null : tag)}
-                style={[styles.tag, subjectTag === tag && styles.tagSelected]}
-              >
-                {tag}
-              </Text>
-            ))}
+            {SUBJECT_TAGS.map((tag) => {
+              const selected = subjectTag === tag;
+              return (
+                <Text
+                  key={tag}
+                  onPress={() => setSubjectTag(selected ? null : tag)}
+                  style={[styles.tag, selected && styles.tagSelected]}
+                >
+                  {tag}
+                </Text>
+              );
+            })}
           </View>
         </View>
 
@@ -95,16 +98,17 @@ const styles = StyleSheet.create({
   tagLabel: { color: colors.textMuted, fontSize: 13, fontWeight: '500', marginBottom: spacing.xs },
   tagRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   tag: {
-    color: colors.text,
-    backgroundColor: colors.surfaceAlt,
+    color: colors.textMuted,
+    backgroundColor: 'transparent',
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
     borderRadius: 999,
     fontSize: 13,
+    fontWeight: '600',
     borderWidth: 1,
     borderColor: colors.border,
     overflow: 'hidden',
   },
-  tagSelected: { backgroundColor: colors.primary, borderColor: colors.primary },
+  tagSelected: { backgroundColor: colors.primarySoft, borderColor: colors.primary, color: colors.primary },
   error: { color: colors.danger, textAlign: 'center' },
 });
